@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donwell Cleaning</title>
+<meta name="claude:search" content="Website for a cleaning company serving homes, restaurants, pubs, schools and offices in London, Northampton and surrounding areas. Photo-led hero, a swipeable row of service buttons, a "Why Donwell" grid of photo cards, service promises, sector cards, a contact footer with phone, email, office address and an enquiry form. Clean Lato type and pill buttons, like a UK facilities services site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE corporate facilities firm: warm, people-first, photo-led
+   IDEA a big UK FM company homepage: real staff photos, colour-blocked panels, pill buttons
+   PICTURE the company's own team photos in a split hero (one large, two stacked), shown as labelled slots until added
+   COLOUR steel blue header #4b8fc0, teal #5fb8a6, orange #f5a623, coral #ee7d63, deep blue #1f4f86
+   TYPE Lato 300 for big statements, Lato 900 for headings, Lato 400 body
+   LAYOUT header; split photo hero; service strip; centred statement; alternating photo and colour panels ; promises; sectors; FAQ; footer with form */
+:root{color-scheme:light;--blue:#4b8fc0;--deep:#1f4f86;--teal:#5fb8a6;--teal2:#3f9c8a;--orange:#f5a623;--coral:#ee7d63;--green:#3e8a6e;--ink:#2b3440;--soft:#5d6876;--bg:#ffffff;--pale:#f3f7fa;--navy:#2b3553}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lato,Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 28px;border-radius:40px;font:700 15px Lato,sans-serif;letter-spacing:1.8px;text-transform:uppercase;text-decoration:none;color:#fff;border:0;cursor:pointer;white-space:nowrap;transition:filter .2s}
+.pill:hover{filter:brightness(1.08)}
+.pill::after{content:"";width:20px;height:20px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 5l5 5-5 5' stroke='%232b3440' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+.pill.t{background:var(--teal)}.pill.o{background:var(--orange)}.pill.c{background:var(--coral)}.pill.b{background:var(--deep)}
+.pill.sm{min-height:38px;padding:0 18px;font-size:12px}.pill.sm::after{display:none}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+/* photo slot: shows the real picture when images/... exists, otherwise a tinted labelled panel */
+.ph{position:relative;background:var(--img,none) center/cover no-repeat,linear-gradient(135deg,var(--tone,#9fb7c9),color-mix(in srgb,var(--tone,#9fb7c9) 60%,#1f2a36));overflow:hidden}
+.ph::before{content:attr(data-label);position:absolute;right:14px;bottom:12px;font:700 12px Lato,sans-serif;color:#fff;background:rgba(0,0,0,.35);padding:4px 10px;border-radius:20px}
+.ph.has::before{display:none}
+/* header */
+header{position:sticky;top:0;z-index:20;background:#fff;color:#111;border-top:4px solid #2b3553;box-shadow:0 2px 12px rgba(20,30,50,.08)}
+.bar{display:flex;align-items:center;gap:28px;min-height:96px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:900 32px/1 Lato,sans-serif;letter-spacing:-.5px;color:var(--deep)}
+.logo .mark{width:46px;height:46px;border-radius:12px;background:#a8d5a0;display:grid;place-items:center;flex:none}
+.logo .mark svg{width:30px;height:30px}
+.badge{background:var(--orange);color:#fff;font:900 11px/1.15 Lato,sans-serif;text-align:center;padding:6px 8px 10px;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);text-transform:uppercase;letter-spacing:.5px}
+.nav{display:flex;gap:4px 38px;margin-left:auto}
+.nav a{white-space:nowrap}
+.nav a{font:400 17px Lato,sans-serif;letter-spacing:.6px;text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-color:#2b3553}
+.hbtn{display:flex;align-items:center;gap:22px;margin-left:12px}
+.htel{display:flex;align-items:center;gap:8px;font:900 17px Lato,sans-serif;text-decoration:none;color:#111;white-space:nowrap}
+.htel svg{width:26px;height:26px}
+.qbtn{display:inline-flex;align-items:center;min-height:46px;padding:0 34px;border-radius:5px;background:#2b3553;color:#fff;font:400 17px Lato,sans-serif;letter-spacing:.4px;text-decoration:none;white-space:nowrap}
+.qbtn:hover{background:var(--deep)}
+.burger{display:none;margin-left:auto;background:none;border:0;width:46px;height:46px;cursor:pointer}
+.burger span{display:block;height:3px;background:#2b3553;margin:6px 8px;border-radius:2px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);height:min(620px,78svh);min-height:520px}
+.hero .main{display:flex;align-items:flex-end;--tone:#40607d;background-position:72% 20%,center}
+.hero .main::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,28,44,.82) 0%,rgba(15,28,44,.45) 55%,rgba(15,28,44,.05) 100%)}
+.hero .txt{position:relative;z-index:1;color:#fff;padding:0 max(4vw,24px) 56px;max-width:640px}
+.hero h2{font-weight:400;font-size:clamp(22px,2.4vw,30px)}
+.hero h1{font-weight:900;font-size:clamp(40px,5.2vw,66px);margin:8px 0 18px}
+.hero p{font-size:18px;margin-bottom:28px;max-width:44ch}
+.stack{display:grid;grid-template-rows:1fr 1fr}
+.stack .ph:first-child{--tone:#6f8ea3}.stack .ph:last-child{--tone:#7a8f7f}
+/* service strip */
+.strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+.strip a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:72px;padding:12px 10px;color:#fff;text-decoration:none;font:700 12px/1.3 Lato,sans-serif;text-transform:uppercase;letter-spacing:1.2px}
+.strip a:hover{filter:brightness(1.1)}
+/* statement */
+.state{text-align:center;padding:clamp(56px,7vw,96px) 0}
+.state h2{font-weight:300;font-size:clamp(30px,3.6vw,44px);color:var(--teal2);max-width:22ch;margin:0 auto 22px}
+.state p{max-width:70ch;margin:0 auto;color:var(--soft)}
+/* service cards */
+.svc{background:#2b3553;padding:clamp(48px,6vw,80px) 0}
+.svc h2{font-weight:300;font-size:clamp(30px,3.4vw,42px);color:#fff;text-align:center;margin-bottom:36px}
+.sv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.sv a{display:flex;flex-direction:column;gap:18px;color:#fff;text-decoration:none}
+.sv .ph{aspect-ratio:6/5;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.sv .ph.white{--tone:#e9edf2}
+.sv span{display:flex;align-items:center;justify-content:center;gap:12px;font:400 clamp(19px,1.8vw,24px) Lato,sans-serif;text-align:center}
+.sv span::after{content:"";flex:none;width:46px;height:46px;border-radius:50%;background:#a8d5a0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath d='M14 23h17M24 16l7 7-7 7' stroke='%232b3440' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");transition:transform .2s}
+.sv a:hover span::after{transform:translateX(4px)}
+.sv a:hover .ph{filter:brightness(1.06)}
+@media(max-width:900px){.sv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.sv{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.sv span::after{transition:none}}
+/* panels */
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:460px}
+.panel .copy{padding:clamp(40px,6vw,80px) max(4vw,24px);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.panel h2{font-weight:300;font-size:clamp(32px,3.6vw,46px)}
+.panel p{max-width:50ch}
+.panel .copy .pill{align-self:flex-start}
+.p-blue .copy{background:linear-gradient(160deg,var(--blue),var(--deep))}
+.p-orange .copy{background:var(--orange)}
+.p-teal .copy{background:var(--teal)}
+.p-coral .copy{background:var(--coral)}
+.flip .copy{order:2}
+.p-blue .ph{--tone:#56718a}.p-orange .ph{--tone:#8e7a5f}.p-teal .ph{--tone:#5f8780}.p-coral .ph{--tone:#8a6a62}
+/* promises */
+.prom{background:var(--pale);padding:clamp(56px,7vw,90px) 0}
+.prom h2,.ins h2{font-weight:300;font-size:clamp(30px,3.4vw,42px);color:var(--deep);text-align:center;margin-bottom:40px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;text-align:center}
+.num b{display:block;font:900 clamp(44px,5vw,64px)/1 Lato,sans-serif;margin-bottom:10px}
+.num span{font:700 13px Lato,sans-serif;text-transform:uppercase;letter-spacing:1.4px;color:var(--soft)}
+.n0 b{color:var(--teal2)}.n1 b{color:var(--orange)}.n2 b{color:var(--coral)}.n3 b{color:var(--blue)}
+/* sectors */
+.sect{padding:clamp(56px,7vw,90px) 0}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.scard{min-height:230px}
+.scard{display:flex;flex-direction:column;justify-content:flex-end;min-height:200px;color:#fff;text-decoration:none;border-radius:6px}
+.scard::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,28,44,.75),rgba(15,28,44,0) 60%)}
+.scard b{position:relative;z-index:1;padding:16px;font:900 19px Lato,sans-serif}
+.scard.ph::before{top:12px;bottom:auto}
+/* insights */
+.ins{padding:0 0 clamp(56px,7vw,90px)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{border:1px solid #e1e8ee;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.card .ph{height:190px}
+.card .in{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card time{font-size:14px;color:var(--soft)}
+.card h3{font:900 20px/1.25 Lato,sans-serif;color:var(--deep)}
+.card a.more{margin-top:auto;font:700 13px Lato,sans-serif;text-transform:uppercase;letter-spacing:1.4px;color:var(--teal2);text-decoration:none}
+.center{text-align:center;margin-top:36px}
+/* footer */
+footer{background:var(--deep);color:#e8eef5}
+.fx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;padding:clamp(48px,6vw,80px) 0}
+.fx h2{font-weight:300;font-size:clamp(30px,3.4vw,42px);color:#fff;margin-bottom:22px}
+form{display:grid;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+input,textarea,select{width:100%;font:16px Lato,sans-serif;padding:12px 14px;border-radius:4px;border:0;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.err{color:#ffd0c4;font-weight:700;font-size:14px;min-height:1em}
+.ok{display:none;background:var(--teal);color:#fff;padding:14px 16px;border-radius:4px;font-weight:700}
+.ok.on{display:block}
+.call{font-size:20px}
+.call a{font:900 clamp(30px,3.4vw,40px) Lato,sans-serif;color:var(--orange);text-decoration:none;display:block;margin:6px 0 26px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid rgba(255,255,255,.2);padding:36px 0}
+.cols h3{font:900 13px Lato,sans-serif;text-transform:uppercase;letter-spacing:1.6px;color:#fff;margin-bottom:12px}
+.cols ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
+.cols a{text-decoration:none}.cols a:hover{text-decoration:underline}
+.legal{border-top:1px solid rgba(255,255,255,.2);padding:20px 0 28px;font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#b9c7d6}
+.soc{display:flex;gap:10px}
+.soc a{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;text-decoration:none;font:900 14px Lato,sans-serif}
+@media(max-width:1320px){.nav{gap:4px 24px}.hbtn{gap:16px}.qbtn{padding:0 24px}.badge{display:none}}
+@media(max-width:1180px){.nav{display:none}.burger{display:block}.hbtn{display:none}.bar{min-height:76px}header.open .nav{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:#fff;padding:8px max(4vw,16px) 20px;gap:0;box-shadow:0 10px 20px rgba(20,30,50,.12)}header.open .nav a{padding:14px 0;border-bottom:1px solid #e3e8ee}}
+@media(max-width:1180px){.strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:820px){.hero{grid-template-columns:1fr;height:auto;min-height:0}.hero .main{min-height:520px}.stack{grid-template-rows:none;grid-template-columns:1fr 1fr;height:180px}.panel{grid-template-columns:1fr}.panel .ph{min-height:260px;order:-1}.flip .copy{order:0}.nums,.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1fr}.cards .card:nth-child(n+3){display:none}.fx{grid-template-columns:1fr}}
+@media(max-width:560px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.cols{grid-template-columns:1fr}.badge{display:none}.logo{font-size:28px}.hero .txt{padding-bottom:40px}.pill{padding:0 22px;letter-spacing:1.2px}.nums{gap:32px 12px}}
+/* top contact bar */
+.topbar{background:var(--deep);color:#dfe8f2;font-size:14px}
+.topbar .wrap{display:flex;gap:6px 26px;align-items:center;min-height:38px;flex-wrap:wrap}
+.topbar a{text-decoration:none;color:#fff;font-weight:700}
+.topbar .r{margin-left:auto}
+/* how it works */
+.steps{background:var(--pale);padding:clamp(56px,7vw,90px) 0}
+.sh{font-weight:300;font-size:clamp(30px,3.4vw,42px);color:var(--deep);text-align:center;margin-bottom:12px}
+.sub{text-align:center;color:var(--soft);max-width:60ch;margin:0 auto 40px}
+.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s;list-style:none;margin:0;padding:0}
+.st li{background:#fff;border-radius:10px;padding:26px 22px;border-top:5px solid var(--c);box-shadow:0 2px 10px rgba(31,79,134,.07)}
+.st li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff;font:900 20px Lato,sans-serif;margin-bottom:14px}
+.st h3{font:900 19px/1.25 Lato,sans-serif;color:var(--deep);margin-bottom:8px}
+.st p{font-size:16px;color:var(--soft)}
+/* included */
+.inc{padding:clamp(56px,7vw,90px) 0}
+.incg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.incg .sh,.incg .sub{text-align:left;margin-left:0}
+.ticks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 26px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;font-weight:700}
+.ticks li::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M7.5 13.5l3.6 3.6 7.4-8' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.ticks span{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+/* quote band */
+.qb{background:var(--teal);color:#fff}
+.qb .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px 30px;flex-wrap:wrap;padding-top:34px;padding-bottom:34px}
+.qb h2{font-weight:300;font-size:clamp(26px,3vw,36px)}
+/* faq */
+.faq{padding:clamp(56px,7vw,90px) 0;max-width:880px}
+.faq details{border-bottom:1px solid #dfe7ee}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font:900 18px/1.35 Lato,sans-serif;color:var(--deep)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--pale);display:grid;place-items:center;font-size:22px;color:var(--teal2)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{padding:0 0 20px;color:var(--soft);max-width:70ch}
+/* phone action bar */
+.mbar{display:none}
+@media(max-width:900px){.st{grid-template-columns:repeat(2,minmax(0,1fr))}.incg{grid-template-columns:1fr}}
+@media(max-width:700px){.mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:30;box-shadow:0 -4px 14px rgba(0,0,0,.18)}.mbar a{display:flex;align-items:center;justify-content:center;min-height:56px;color:#fff;text-decoration:none;font:900 14px Lato,sans-serif;text-transform:uppercase;letter-spacing:1.2px}body{padding-bottom:56px}.topbar .hide{display:none}}
+@media(max-width:560px){.st,.ticks{grid-template-columns:1fr}.topbar .r{margin-left:0}}
+/* why donwell */
+.why{position:relative;padding:clamp(64px,8vw,110px) 0;background:linear-gradient(180deg,#f3f7fa 0%,#fff 100%);overflow:hidden}
+.why::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(95,184,166,.18),transparent 70%);top:-160px;right:-160px}
+.whyhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 60px;align-items:end;margin-bottom:clamp(36px,5vw,60px);position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:900 13px Lato,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--teal2);margin-bottom:14px}
+.eyebrow::before{content:"";width:34px;height:3px;border-radius:3px;background:var(--teal)}
+.whyhead h2{font-weight:300;font-size:clamp(34px,4.2vw,54px);color:var(--deep)}
+.whyhead h2 b{font-weight:900}
+.whyhead p{color:var(--soft);max-width:52ch}
+
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px;position:relative}
+.tile{position:relative;display:flex;flex-direction:column}
+.t1{grid-column:span 7}.t2{grid-column:span 5}.t3{grid-column:span 5}.t4{grid-column:span 7}
+.pic{position:relative;border-radius:22px;overflow:hidden;background:#cfd9e2 var(--img) center/cover no-repeat;box-shadow:0 18px 40px -18px rgba(31,79,134,.45);flex:1;min-height:300px}
+.t1 .pic,.t4 .pic{min-height:380px}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,28,44,0) 45%,rgba(15,28,44,.35))}
+.num{position:absolute;top:18px;left:18px;z-index:1;font:900 15px Lato,sans-serif;color:#fff;background:rgba(15,28,44,.35);backdrop-filter:blur(6px);padding:6px 14px;border-radius:30px;letter-spacing:1px}
+.card{position:relative;z-index:2;background:#fff;border-radius:18px;padding:26px 28px 28px;margin:-90px 22px 0;box-shadow:0 16px 36px -14px rgba(31,79,134,.28);border-top:6px solid var(--c)}
+.ic{width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--c) 16%,#fff);display:grid;place-items:center;margin:-56px 0 14px;box-shadow:0 0 0 6px #fff}
+.ic svg{width:28px;height:28px;stroke:var(--c);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font:900 clamp(22px,2.2vw,28px)/1.15 Lato,sans-serif;color:var(--deep);margin-bottom:10px}
+.card p{color:var(--soft);font-size:16px}
+.card a{display:inline-flex;align-items:center;gap:10px;margin-top:16px;font:900 14px Lato,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--c);text-decoration:none}
+.card a::after{content:"";width:28px;height:28px;border-radius:50%;background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M9 14h10M15 10l4 4-4 4' stroke='%23fff' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");transition:transform .2s}
+.card a:hover::after{transform:translateX(4px)}
+.t1{--c:var(--blue)}.t2{--c:var(--orange)}.t3{--c:var(--teal2)}.t4{--c:var(--coral)}
+/* stagger the right-hand column so the grid feels less boxy */
+.t2{margin-top:60px}.t3{margin-top:-60px}
+
+@media(max-width:900px){.whyhead{grid-template-columns:1fr}.t1,.t2,.t3,.t4{grid-column:span 12;margin-top:0}.pic,.t1 .pic,.t4 .pic{min-height:280px}}
+@media(max-width:520px){.card{margin:-70px 12px 0;padding:22px 20px 24px}.bento{gap:36px}}
+@media(prefers-reduced-motion:reduce){.card a::after{transition:none}}
+/* services row */
+.chips{background:#fff;border-bottom:1px solid #e6ecf1;padding:22px 0 24px;position:relative}
+.chips .lab{max-width:1240px;margin:0 auto 14px;padding:0 max(4vw,16px);display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.chips h2{margin:0;font:900 13px Lato,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--deep)}
+.chips .hint{font-size:13px;color:var(--soft);display:none}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:1240px;margin:0 auto;padding:0 max(4vw,16px);list-style:none}
+.row a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 20px 6px 6px;border-radius:40px;background:#f3f7fa;border:1px solid #e1e8ee;color:var(--ink);text-decoration:none;font:700 15px Lato,sans-serif;white-space:nowrap;transition:background .2s,border-color .2s,transform .2s}
+.row a:hover{background:#fff;border-color:var(--c);transform:translateY(-2px)}
+.row a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.row i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--c);display:grid;place-items:center}
+.row svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* phones: one swipeable line */
+@media(max-width:820px){
+  .chips .hint{display:inline}
+  .row{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:4px;
+       -webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .row::-webkit-scrollbar{display:none}
+  .row li{scroll-snap-align:start}
+  .row li:last-child{padding-right:40px}
+}
+@media(prefers-reduced-motion:reduce){.row a{transition:none}.row a:hover{transform:none}}
+/* phones: hide the two small hero photos */
+@media(max-width:820px){.stack{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap bar">
+    <a class="logo" href="#top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M6 16l6 6L24 9" stroke="#1f4f86" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Donwell <span class="badge">Satisfaction<br>guaranteed</span></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#about">About</a><a href="#services">Services</a><a href="#sectors">Sectors</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="hbtn"><a class="htel" href="tel:+447442812793"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3.5l1.8 4.6-2.3 1.6a11 11 0 0 0 6.8 6.8l1.6-2.3L21 15.5V19a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3z"/></svg>07442 812793</a><a class="qbtn" href="#contact">Free Quote</a></div>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="ph main" style="--img:url(images/hero.webp)" data-label="Photo: team member, close up">
+    <div class="txt">
+      <h2>Cleaning services in London, Northampton and surrounding areas</h2>
+      <h1>Spotless homes and workplaces, any day, any time</h1>
+      <p>From family homes to restaurants, pubs, schools and offices, Donwell Cleaning keeps your space clean, safe and welcoming. Satisfaction guaranteed, and we are just a ring away.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="pill t" href="#contact">Request a quote</a><a class="pill o" href="tel:+447442812793">07442 812793</a></div>
+    </div>
+  </div>
+  <div class="stack">
+    <div class="ph" style="--img:url(images/hero-2.webp)" data-label="Photo: window cleaner at work"></div>
+    <div class="ph" style="--img:url(images/hero-3.webp)" data-label="Photo: supervisor on site"></div>
+  </div>
+</section>
+
+<nav class="chips" id="services" aria-labelledby="chips-h">
+  <div class="lab"><h2 id="chips-h">Our services</h2><span class="hint">Swipe for more →</span></div>
+  <ul class="row">
+    <li><a href="#contact" data-svc="Office cleaning" style="--c:var(--deep)"><i><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M10 21v-4h4v4"/></svg></i>Office cleaning</a></li>
+    <li><a href="#contact" data-svc="Deep cleaning" style="--c:var(--blue)"><i><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></i>Deep cleaning</a></li>
+    <li><a href="#svc-window" style="--c:var(--teal2)"><i><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/></svg></i>Window cleaning</a></li>
+    <li><a href="#svc-carpet" style="--c:var(--green)"><i><svg viewBox="0 0 24 24"><path d="M3 18h18M5 18V9h14v9"/><path d="M8 13h8"/></svg></i>Carpet cleaning</a></li>
+    <li><a href="#contact" data-svc="Home cleaning" style="--c:var(--orange)"><i><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></i>Home cleaning</a></li>
+    <li><a href="#contact" data-svc="KP services" style="--c:var(--coral)"><i><svg viewBox="0 0 24 24"><path d="M5 11h14l-1.5 8h-11z"/><path d="M9 7c0-1 1-1.5 1-2.5M13 7c0-1 1-1.5 1-2.5"/></svg></i>KP services</a></li>
+    <li><a href="#svc-exterior" style="--c:#c8605a"><i><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M8 20V12l4-3 4 3v8"/><path d="M4 6c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2"/></svg></i>Exterior cleaning</a></li>
+    <li><a href="#svc-supplies" style="--c:var(--navy)"><i><svg viewBox="0 0 24 24"><path d="M9 3h4v3l3 3v12H7V9l2-3z"/><path d="M13 4h4"/></svg></i>Janitorial supplies</a></li>
+  </ul>
+</nav>
+
+<section class="state wrap" id="about">
+  <h2>Any day, any time. Just a ring away.</h2>
+  <p>Donwell Cleaning Company Limited looks after homes and businesses across London, Northampton and the surrounding areas. We build each cleaning plan around how your space is actually used, turn up when we say we will, and stay in touch every step of the way. If you are not happy, we put it right.</p>
+</section>
+
+<section class="steps" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 class="sh" id="how-h">How it works</h2>
+    <p class="sub">Getting started is simple. One call or message, and we take it from there.</p>
+    <ol class="st">
+      <li style="--c:var(--teal)"><h3>Get in touch</h3><p>Call 07442 812793 or send us a message. Tell us what needs cleaning and when.</p></li>
+      <li style="--c:var(--blue)"><h3>We visit or talk it through</h3><p>We look at your home or premises, in person or over the phone, so we understand the job.</p></li>
+      <li style="--c:var(--orange)"><h3>Your cleaning plan and price</h3><p>You get a clear plan and a fixed price, with no hidden fees.</p></li>
+      <li style="--c:var(--coral)"><h3>We start cleaning</h3><p>Your team arrives on the agreed day, at the agreed time, and we check in to make sure you are happy.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="svc" aria-labelledby="svc-h">
+  <div class="wrap">
+    <h2 id="svc-h">Specialist services</h2>
+    <div class="sv">
+      <a href="#contact" id="svc-carpet" data-svc="Carpet cleaning"><div class="ph" style="--img:url(images/carpet-cleaning.webp);--tone:#5a6f86" data-label="carpet-cleaning.jpg"></div><span>Carpet Cleaning</span></a>
+      <a href="#contact" id="svc-window" data-svc="Window cleaning"><div class="ph" style="--img:url(images/window-cleaning.webp);--tone:#5f8780" data-label="window-cleaning.jpg"></div><span>Window Cleaning</span></a>
+      <a href="#contact" id="svc-exterior" data-svc="Exterior cleaning"><div class="ph" style="--img:url(images/exterior-cleaning.webp);--tone:#5c6470" data-label="exterior-cleaning.jpg"></div><span>Exterior Cleaning</span></a>
+      <a href="#contact" id="svc-supplies" data-svc="Janitorial supplies"><div class="ph white" style="--img:url(images/janitorial-supplies.webp)" data-label="janitorial-supplies.jpg"></div><span>Janitorial Supplies</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="why" aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="whyhead">
+      <div>
+        <div class="eyebrow">Why Donwell</div>
+        <h2 id="why-h">Clean spaces, <b>happy people</b></h2>
+      </div>
+      <p>We look after homes, restaurants, pubs, schools and offices across London, Northampton and the surrounding areas. Here is what makes the difference.</p>
+    </div>
+
+    <div class="bento">
+      <article class="tile t1">
+        <div class="pic" style="--img:url(images/purpose.webp);background-position:center 30%"><span class="num">01</span></div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg></div>
+          <h3>Making every space feel better</h3>
+          <p>A clean home, kitchen or workplace changes how people feel. Families relax, staff work better and guests want to come back. We turn up on time, keep you updated and take care of the small details.</p>
+          <a href="#people">Meet our team</a>
+        </div>
+      </article>
+
+      <article class="tile t2" id="people">
+        <div class="pic" style="--img:url(images/people.webp)"><span class="num">02</span></div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16 14.2a5 5 0 0 1 6 4.8"/></svg></div>
+          <h3>A team that truly cares</h3>
+          <p>Our cleaners and kitchen porters are well trained and treated fairly. People who feel valued take real pride in looking after your space, and it shows.</p>
+          <a href="#contact">Join our team</a>
+        </div>
+      </article>
+
+      <article class="tile t3">
+        <div class="pic" style="--img:url(images/expertise.webp)"><span class="num">03</span></div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h3v15H5V6h3z"/><path d="M8.5 13l2.5 2.5 4.5-5"/></svg></div>
+          <h3>Done right, every time</h3>
+          <p>Every job starts with a clear plan, the right equipment and safe ways of working, whether it is a weekly home clean or a busy restaurant kitchen at closing time.</p>
+          <a href="#sectors">Sectors we serve</a>
+        </div>
+      </article>
+
+      <article class="tile t4">
+        <div class="pic" style="--img:url(images/green.webp)"><span class="num">04</span></div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19l7-7"/></svg></div>
+          <h3>Clean today, greener tomorrow</h3>
+          <p>Refillable products and microfibre cloths mean less water and fewer chemicals, and we plan our routes to cut down on travel. Better for the planet, and for everyone who uses your space.</p>
+          <a href="#contact">Ask about green cleaning</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="inc wrap" aria-labelledby="inc-h">
+  <div class="incg">
+    <div>
+      <h2 class="sh" id="inc-h">What every clean includes</h2>
+      <p class="sub">Whether it is a one-off deep clean or a regular contract, these come as standard.</p>
+      <a class="pill o" href="#contact">Request a quote</a>
+    </div>
+    <ul class="ticks">
+      <li><div>A cleaning plan for your space<span>Built around how your home or building is used.</span></div></li>
+      <li><div>Trained, friendly cleaners<span>People who take pride in the details.</span></div></li>
+      <li><div>Equipment and products supplied<span>We bring what the job needs.</span></div></li>
+      <li><div>Times that suit you<span>Early, late, weekends, any day of the week.</span></div></li>
+      <li><div>One point of contact<span>Someone you can call directly.</span></div></li>
+      <li><div>Satisfaction guaranteed<span>Not happy? We come back and put it right.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="prom">
+  <div class="wrap">
+    <h2>Our promise to every client</h2>
+    <div class="nums">
+      <div class="num n0"><b>7</b><span>Days a week</span></div>
+      <div class="num n1"><b>100%</b><span>Satisfaction guaranteed</span></div>
+      <div class="num n2"><b>1</b><span>Phone call to book</span></div>
+      <div class="num n3"><b>0</b><span>Hidden fees</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sect wrap" id="sectors">
+  <h2 style="font-weight:300;font-size:clamp(30px,3.4vw,42px);color:var(--deep);text-align:center;margin-bottom:40px">Sectors we serve</h2>
+  <div class="sgrid">
+    <a class="scard ph" href="#contact" style="--img:url(images/s-property.webp);--tone:#5a6f86" data-label="s-property.webp"><b>Residential</b></a>
+    <a class="scard ph" href="#contact" style="--img:url(images/s-restaurants.webp);--tone:#8a6a62" data-label="s-restaurants.webp"><b>Restaurants</b></a>
+    <a class="scard ph" href="#contact" style="--img:url(images/s-pubs.webp);--tone:#8e7a5f" data-label="s-pubs.webp"><b>Pubs</b></a>
+    <a class="scard ph" href="#contact" style="--img:url(images/s-education.webp);--tone:#5f8780" data-label="s-education.webp"><b>Schools</b></a>
+    <a class="scard ph" href="#contact" style="--img:url(images/s-offices.webp);--tone:#4b6f8f" data-label="s-offices.webp"><b>Offices</b></a>
+    <a class="scard ph" href="#contact" style="--img:url(images/s-kp-services.webp);--tone:#5c6470" data-label="s-kp-services.webp"><b>KP services</b></a>
+  </div>
+</section>
+
+<section class="qb" aria-label="Request a quote">
+  <div class="wrap"><h2>Need a cleaner? We are just a ring away.</h2><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="pill o" href="tel:+447442812793">07442 812793</a><a class="pill b" href="#contact">Request a quote</a></div></div>
+</section>
+
+<section class="faq wrap" id="faq" aria-labelledby="faq-h">
+  <h2 class="sh" id="faq-h" style="margin-bottom:28px">Frequently asked questions</h2>
+  <details><summary>Which areas do you cover?</summary><p>We clean in London, Northampton and the surrounding areas. If you are not sure whether we reach you, give us a call on 07442 812793.</p></details>
+  <details><summary>What can you clean?</summary><p>Homes, restaurants, pubs, schools and offices, plus kitchen porter (KP) services, deep cleans, windows, carpets and exterior cleaning. We also supply janitorial products.</p></details>
+  <details><summary>Do you work evenings and weekends?</summary><p>Yes. We work any day, any time, so cleaning can happen around your opening hours, lessons or family routine.</p></details>
+  <details><summary>Do I need to supply cleaning products or equipment?</summary><p>No. We bring the equipment and products the job needs. If you prefer us to use particular products, just tell us.</p></details>
+  <details><summary>Can I book a one-off clean?</summary><p>Yes. We do one-off and deep cleans as well as regular daily, weekly or monthly cleaning.</p></details>
+  <details><summary>What if I am not happy with a clean?</summary><p>Our service is satisfaction guaranteed. Let us know and we will come back and put it right.</p></details>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="fx">
+      <div>
+        <h2>Get in touch</h2>
+        <form id="f" novalidate method="POST">
+          <input type="hidden" name="_subject" value="New enquiry from the Donwell website">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+          <div class="two"><div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name"></div><div><label for="f-co">Company</label><input id="f-co" name="company" autocomplete="organization"></div></div>
+          <div class="two"><div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"></div><div><label for="f-tel">Phone</label><input id="f-tel" name="phone" type="tel" autocomplete="tel"></div></div>
+          <div><label for="f-svc">Service</label><select id="f-svc" name="service"><option>Home cleaning</option><option>Office cleaning</option><option>Restaurant or pub cleaning</option><option>School cleaning</option><option>KP services</option><option>Deep cleaning</option><option>Window cleaning</option><option>Carpet cleaning</option><option>Exterior cleaning</option><option>Janitorial supplies</option><option>Not sure yet</option></select></div>
+          <div><label for="f-msg">Message</label><textarea id="f-msg" name="message"></textarea></div>
+          <div class="err" id="f-err" role="alert"></div>
+          <div><button class="pill o" type="submit" id="f-btn">Send enquiry</button></div>
+          <div class="ok" id="f-ok" role="status"></div>
+        </form>
+      </div>
+      <div class="call">
+        <p>Ready to enquire about our services?</p>
+        <a href="tel:+447442812793">Call: 07442 812793</a>
+        <p style="font-size:16px">Any day, any time. Just a ring away.<br>Email: <a href="mailto:donwellcleaningcom@gmail.com" style="color:#fff">donwellcleaningcom@gmail.com</a></p>
+        <p style="font-size:16px;margin-top:18px"><b style="color:#fff">Office</b><br>Donwell Cleaning Company Limited<br>181 Wellingborough Road<br>Northampton NN1 4DX</p>
+        <p style="font-size:16px;margin-top:18px"><b style="color:#fff">Areas we cover</b><br>London, Northampton and surrounding areas</p>
+      </div>
+    </div>
+    <div class="cols">
+      <div><h3>Quick links</h3><ul><li><a href="#top">Home</a></li><li><a href="#about">About us</a></li><li><a href="#people">Careers</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h3>Services</h3><ul><li><a href="#services">Home cleaning</a></li><li><a href="#services">Office cleaning</a></li><li><a href="#services">Deep cleaning</a></li><li><a href="#services">Window and carpet cleaning</a></li><li><a href="#services">KP services</a></li></ul></div>
+      <div><h3>Sectors</h3><ul><li><a href="#sectors">Residential</a></li><li><a href="#sectors">Restaurants</a></li><li><a href="#sectors">Pubs</a></li><li><a href="#sectors">Schools</a></li><li><a href="#sectors">Offices</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span id="yr"></span> Donwell Cleaning Company Limited · Privacy policy · Site terms</span><span class="soc"><a href="#contact" aria-label="LinkedIn">in</a><a href="#contact" aria-label="Facebook">f</a><a href="#contact" aria-label="Instagram">ig</a></span></div>
+    <div style="height:24px"></div>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Quick contact"><a href="tel:+447442812793" style="background:var(--orange)">Call now</a><a href="#contact" style="background:var(--teal2)">Request a quote</a></nav>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const hd=$('#hd'),bg=$('#burger');
+bg.addEventListener('click',()=>{const o=hd.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+$('#nav').addEventListener('click',e=>{if(e.target.tagName==='A'){hd.classList.remove('open');bg.setAttribute('aria-expanded',false)}});
+// hide the photo label once a real image loads
+document.querySelectorAll('.ph').forEach(el=>{const m=(el.getAttribute('style')||'').match(/url\(([^)]+)\)/);if(!m)return;const i=new Image();i.onload=()=>el.classList.add('has');i.src=m[1]});
+$('#yr').textContent=new Date().getFullYear();
+// a service card pre-selects that service in the contact form
+document.querySelectorAll('[data-svc]').forEach(a=>a.addEventListener('click',()=>{$('#f-svc').value=a.dataset.svc}));
+$('#f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const req=['f-name','f-email','f-msg'].map(id=>document.getElementById(id));
+  const miss=req.filter(i=>!i.value.trim());
+  const em=$('#f-email');
+  if(em.value.trim()&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim()))miss.push(em);
+  $('#f-err').textContent=miss.length?'Please check: '+[...new Set(miss)].map(i=>i.labels[0].textContent.toLowerCase()).join(', ')+'.':'';
+  if(miss.length){miss[0].focus();return}
+  const ok=$('#f-ok'),btn=$('#f-btn'),first=$('#f-name').value.trim().split(' ')[0];
+  // Paste the Formspree form address between the quotes, e.g. 'https://formspree.io/f/abcdwxyz'
+  const FORMSPREE_URL='';
+  if(!FORMSPREE_URL){
+    // Until Formspree is set up: open the customer's email app with the enquiry written out
+    const v=id=>document.getElementById(id).value.trim();
+    const body=["Name: "+v("f-name"),"Company: "+(v("f-co")||"-"),"Email: "+v("f-email"),"Phone: "+(v("f-tel")||"-"),"Service: "+v("f-svc"),"","Message:",v("f-msg")].join("\n");
+    location.href="mailto:donwellcleaningcom@gmail.com?subject="+encodeURIComponent("Enquiry: "+v("f-svc"))+"&body="+encodeURIComponent(body);
+    ok.textContent="Thank you, "+first+". Your email app should now open with your enquiry ready. Just press send. If nothing opens, email donwellcleaningcom@gmail.com or call 07442 812793.";ok.classList.add("on");return}
+  btn.disabled=true;btn.textContent='Sending…';
+  fetch(FORMSPREE_URL,{method:'POST',body:new FormData(e.target),headers:{Accept:'application/json'}})
+    .then(r=>{if(!r.ok)throw 0;e.target.reset();ok.textContent='Thank you, '+first+'. Your enquiry has been sent and we will be in touch soon.';ok.classList.add('on')})
+    .catch(()=>{$('#f-err').textContent='Sorry, your message could not be sent. Please call 07442 812793 or email donwellcleaningcom@gmail.com.'})
+    .finally(()=>{btn.disabled=false;btn.textContent='Send enquiry'});
+});
+}
+</script>
+</body>
+</html>

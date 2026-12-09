@@ -1,0 +1,12 @@
+# Render Blueprint: in Render choose  New → Blueprint  and pick this repository.
+# A static site is free, never sleeps, and comes with HTTPS.
+services:
+  - type: web
+    name: donwell
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    headers:
+      - path: /images/*
+        name: Cache-Control
+        value: public, max-age=604800

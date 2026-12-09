@@ -53,10 +53,10 @@ header{position:sticky;top:0;z-index:20;background:#fff;color:#111;border-top:4p
 .burger{display:none;margin-left:auto;background:none;border:0;width:46px;height:46px;cursor:pointer}
 .burger span{display:block;height:3px;background:#2b3553;margin:6px 8px;border-radius:2px}
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr);height:min(620px,78svh);min-height:520px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);min-height:max(520px,min(620px,78svh))}
 .hero .main{display:flex;align-items:flex-end;--tone:#40607d;background-position:72% 20%,center}
 .hero .main::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,28,44,.82) 0%,rgba(15,28,44,.45) 55%,rgba(15,28,44,.05) 100%)}
-.hero .txt{position:relative;z-index:1;color:#fff;padding:0 max(4vw,24px) 56px;max-width:640px}
+.hero .txt{position:relative;z-index:1;color:#fff;padding:56px max(4vw,24px) 56px;max-width:640px}
 .hero h2{font-weight:400;font-size:clamp(22px,2.4vw,30px)}
 .hero h1{font-weight:900;font-size:clamp(40px,5.2vw,66px);margin:8px 0 18px}
 .hero p{font-size:18px;margin-bottom:28px;max-width:44ch}
